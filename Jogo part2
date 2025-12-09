@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jogos do Prazer</title>
+
+<style>
+body{
+  margin:0;
+  background:radial-gradient(circle,#111,#000);
+  color:#fff;
+  font-family:Arial,Helvetica,sans-serif;
+  text-align:center;
+}
+header{
+  padding:20px;
+  font-size:22px;
+  font-weight:bold;
+}
+button{
+  width:90%;
+  max-width:420px;
+  padding:15px;
+  margin:10px auto;
+  font-size:16px;
+  border-radius:12px;
+  border:none;
+  background:linear-gradient(135deg,#b100ff,#ff004c);
+  color:#fff;
+}
+button.secondary{background:#333}
+.card{
+  margin:20px auto;
+  padding:22px;
+  max-width:520px;
+  background:rgba(255,255,255,.08);
+  border-radius:16px;
+  font-size:18px;
+}
+.timer{
+  margin-top:12px;
+  font-size:15px;
+  opacity:.85;
+}
+.hidden{display:none}
+</style>
+</head>
+
+<body>
+
+<header>🔥 Jogos do Prazer 🔥</header>
+
+<div id="menu">
+  <button onclick="openGame(1)">Jogo 1 • Cartas ELE / ELA</button>
+  <button onclick="openGame(2)">Jogo 2 • Ordens Mistas</button>
+  <button onclick="openGame(3)">Jogo 3 • Perguntas Íntimas</button>
+  <button onclick="openGame(4)">Jogo 4 • Dominação</button>
+</div>
+
+<div id="game" class="hidden"></div>
+
+<script>
+// ==================== UTIL ====================
+function tempoAleatorio(){return Math.floor(Math.random()*46)+15;}
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+}
+
+// ==================== JOGO 1 ====================
+const cartasEla = [
+"Passe a mão lentamente nas costas do seu parceiro",
+"Sente-se no colo dele sem beijar",
+"Morda o lábio olhando nos olhos dele",
+"Provoca o peito dele com as unhas",
+"Aproxime o rosto sem encostar"
+];
+
+const cartasEle = [
+"Passe a língua lentamente pelo corpo dela",
+"Beije o pescoço dela devagar",
+"Aperte a cintura com firmeza",
+"Sussurre tudo o que pretende fazer",
+"Toque lentamente sem finalizar"
+];
+
+// ==================== JOGO 2 ====================
+const ordensMistas = [
+"Ela provoca, ele apenas observa",
+"Ele toca, ela apenas reage",
+"Se olhem sem encostar",
+"Chegue perto e pare antes do beijo",
+"Toque lento e controlado"
+];
+
+// ==================== JOGO 3 ====================
+let turno = "ELA";
+let acertos = 0;
+let erros = 0;
+let filaPerguntas = [];
+
+const perguntasIntimas = [
+"Qual parte do meu corpo mais te excita?",
+"Qual parte do meu corpo é mais sensível?",
+"O que eu faço que mais te deixa excitado(a)?",
+"Qual detalhe meu você mais observa com desejo?",
+"O que em mim mais ativa sua imaginação?",
+"O que mais te excita quando me aproximo?",
+"Qual toque meu te deixa sem controle?",
+"O que em mim faz você perder a concentração?",
+"O que mais te excita no meu olhar?",
+"O que você mais deseja tocar em mim agora?",
+
+"Qual parte do meu corpo você beijaria por mais tempo?",
+"O que eu faço que mais te provoca?",
+"O que em mim você acha irresistível?",
+"O que mais te excita quando eu fico em silêncio?",
+"Qual reação minha mais te excita?",
+"O que em mim desperta seu lado dominante?",
+"O que em mim desperta seu lado submisso?",
+"O que mais te excita quando eu te obedeço?",
+"O que mais te excita quando eu mando?",
+"O que em mim te faz querer me agarrar?",
+
+"Qual cheiro meu mais te excita?",
+"O que mais te excita quando eu me arrumo?",
+"O que em mim você acha mais erótico?",
+"Qual região do meu corpo reage mais ao seu toque?",
+"O que te deixa mais vulnerável quando estou perto?",
+"O que em mim te faz perder o autocontrole?",
+"O que mais te excita quando estamos sozinhos?",
+"O que você mais gosta quando te provoco lentamente?",
+"O que em mim te dá mais vontade de dominar?",
+"O que em mim te dá mais vontade de se entregar?",
+
+"O que mais te excita quando eu te desafio?",
+"Qual detalhe meu você acha mais íntimo?",
+"O que em mim te deixa completamente atento(a)?",
+"O que mais te excita quando eu fico confiante?",
+"O que em mim ativa mais seu desejo físico?",
+"O que você mais gosta quando eu tomo controle?",
+"O que em mim mais te provoca sem tocar?",
+"O que mais te excita quando estou muito perto?",
+"O que em mim te faz querer continuar?",
+"O que você mais deseja fazer comigo agora?",
+
+"O que em mim mais te tira a razão?",
+"O que mais te excita quando eu te observo?",
+"O que em mim você mais gosta de provocar?",
+"O que em mim mais desperta tensão sexual?",
+"O que mais te excita quando eu cedo?",
+"O que em mim mais ativa sua fantasia?",
+"O que você mais gosta de sentir em mim?",
+"O que em mim mais te dá vontade de provocar?",
+"O que mais te excita quando te deixo esperando?",
+"O que em mim você acha mais provocante?"
+];
+
+function novaFila(){
+  filaPerguntas=[...perguntasIntimas];
+  shuffle(filaPerguntas);
+}
+
+function alternarTurno(){
+  turno = turno === "ELA" ? "ELE" : "ELA";
+}
+
+// ==================== JOGO 4 ====================
+const dominacaoEle = [
+"Fique parado enquanto eu te provoco",
+"Não toque em mim até eu permitir",
+"Obedeça sem questionar"
+];
+const dominacaoEla = [
+"Se exponha para mim",
+"Se toque como eu mandar",
+"Espere sem fazer nada"
+];
+
+// ==================== UI ====================
+function openGame(n){
+  document.getElementById("menu").classList.add("hidden");
+  const g=document.getElementById("game");
+  g.classList.remove("hidden");
+
+  if(n===1){
+    g.innerHTML=`
+      <h2>Jogo 1 • Cartas ELE / ELA</h2>
+      <div class="card">O jogo decide quem executa a carta.</div>
+      <button onclick="cartaEleEla()">Sortear Carta</button>
+      <button class="secondary" onclick="voltar()">Voltar</button>
+      <div id="res"></div>
+    `;
+  }
+
+  if(n===2){
+    g.innerHTML=`
+      <h2>Jogo 2 • Ordens Mistas</h2>
+      <div class="card">Obedeça. Sem discussão.</div>
+      <button onclick="ordemMista()">Nova Ordem</button>
+      <button class="secondary" onclick="voltar()">Voltar</button>
+      <div id="res"></div>
+    `;
+  }
+
+  if(n===3){
+    novaFila(); acertos=0; erros=0; turno="ELA";
+    g.innerHTML=`
+      <h2>Jogo 3 • Perguntas Íntimas</h2>
+      <div class="card">
+        🔁 Turnos alternados<br>
+        ✅ 5 acertos → tira 1 peça<br>
+        ❌ 5 erros → coloca 1 peça ou bebe<br>
+        🔥 5 acertos seguidos → escolhe a peça
+      </div>
+      <button onclick="novaPergunta()">Nova Pergunta</button>
+      <button class="secondary" onclick="voltar()">Voltar</button>
+      <div id="res"></div>
+    `;
+  }
+
+  if(n===4){
+    g.innerHTML=`
+      <h2>Jogo 4 • Dominação</h2>
+      <div class="card">Quem domina manda. Quem obedece executa.</div>
+      <button onclick="dominar(true)">Ela domina</button>
+      <button onclick="dominar(false)">Ele domina</button>
+      <button class="secondary" onclick="voltar()">Voltar</button>
+      <div id="res"></div>
+    `;
+  }
+}
+
+function cartaEleEla(){
+  const tempo=tempoAleatorio();
+  const alvo=Math.random()>0.5?"ELA":"ELE";
+  const texto = alvo==="ELA"
+    ? cartasEla[Math.floor(Math.random()*cartasEla.length)]
+    : cartasEle[Math.floor(Math.random()*cartasEle.length)];
+  document.getElementById("res").innerHTML=
+    `<div class="card"><b>Para ${alvo}</b><br>${texto}<div class="timer">⏱ ${tempo}s</div></div>`;
+}
+
+function ordemMista(){
+  const tempo=tempoAleatorio();
+  const texto=ordensMistas[Math.floor(Math.random()*ordensMistas.length)];
+  document.getElementById("res").innerHTML=
+    `<div class="card">${texto}<div class="timer">⏱ ${tempo}s</div></div>`;
+}
+
+function novaPergunta(){
+  if(filaPerguntas.length===0) novaFila();
+  const pergunta=filaPerguntas.shift();
+  document.getElementById("res").innerHTML=
+    `<div class="card">
+      <b>${turno} pergunta:</b><br><br>${pergunta}<br><br>
+      <button onclick="responder(true)">✅ Acertou</button>
+      <button onclick="responder(false)">❌ Errou</button>
+     </div>`;
+}
+
+function responder(ok){
+  if(ok){acertos++;} else {erros++; acertos=0;}
+  alternarTurno();
+  document.getElementById("res").innerHTML=
+    `<div class="card">Próximo turno: <b>${turno}</b><br>
+     ✅ Acertos seguidos: ${acertos}<br>❌ Erros: ${erros}</div>`;
+}
+
+function dominar(ela){
+  const tempo=tempoAleatorio();
+  const texto=ela
+    ? dominacaoEle[Math.floor(Math.random()*dominacaoEle.length)]
+    : dominacaoEla[Math.floor(Math.random()*dominacaoEla.length)];
+  document.getElementById("res").innerHTML=
+    `<div class="card">${texto}<div class="timer">⏱ ${tempo}s</div></div>`;
+}
+
+function voltar(){
+  document.getElementById("game").classList.add("hidden");
+  document.getElementById("menu").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
